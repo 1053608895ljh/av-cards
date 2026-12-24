@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>《精力管理》竖屏思维导图 + 视听精讲</title>
+<title>《精力管理》四层精力完整版 + 视听精讲</title>
 <style>
   :root {
     --bg: #F5F7F9; --surface: #FFFFFF; --ink: #222B35;
@@ -69,20 +69,29 @@
   .f-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
   .f-tag { font-size: 11px; font-weight: 600; color: var(--c); background: var(--bg); padding: 2px 7px; border-radius: 5px; }
   .f-step.active .f-tag { background: rgba(255,255,255,0.85); }
-  .f-time { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .src-pill { font-size: 10.5px; color: var(--muted); margin-left: auto; }
+  .src-pill-ext { font-size: 10.5px; color: #7B5B3A; background: #F5EDE3; padding: 1px 6px; border-radius: 4px; font-weight: 600; margin-left: auto; }
   .f-desc { font-size: 12.8px; color: #3D4B59; line-height: 1.5; margin-bottom: 6px; }
   .f-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding-top: 5px; border-top: 1px dashed #E5EBF0; }
   .f-tip { color: var(--muted); }
   .f-jump { color: var(--c); font-weight: 600; text-decoration: none; }
-  .loop-card {
+
+  /* 10-sec Leak Diagnostic Table */
+  .diag-card {
     background: #FFFFFF; border: 1.5px solid #D4E0DC; border-radius: 14px;
     padding: 13px 13px 12px; margin-top: 4px; margin-bottom: 16px; box-shadow: 0 3px 12px rgba(31,50,69,0.04);
   }
-  .loop-title { font-size: 13.8px; font-weight: 700; color: #23384D; margin-bottom: 9px; }
-  .loop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .loop-cell { background: #F6F8FA; border: 1px solid #E4EAF0; border-radius: 9px; padding: 8px 9px; font-size: 12px; color: #3A4754; }
-  .loop-cell strong { display: block; font-size: 12.5px; color: #1F3245; margin-bottom: 2px; }
-  .loop-cell.hi { background: #EDF4F2; border-color: #BCD2CC; }
+  .diag-title { font-size: 14px; font-weight: 700; color: #23384D; margin-bottom: 9px; }
+  .diag-row {
+    display: grid; grid-template-columns: 1fr; gap: 7px;
+  }
+  .diag-item {
+    background: #F6F8FA; border: 1px solid #E4EAF0; border-left: 3.5px solid var(--c);
+    border-radius: 9px; padding: 8px 10px; font-size: 12.4px; color: #3A4754;
+  }
+  .diag-item strong { color: #1F3245; }
+  .diag-act { display: block; color: var(--c); font-weight: 600; margin-top: 2px; }
+
   .card {
     background: var(--surface); border-radius: 15px; border: 1.5px solid var(--line);
     border-top: 4px solid var(--c); padding: 14px 14px 13px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(31,50,69,0.04);
@@ -110,6 +119,22 @@
   .pt-k { display: block; font-weight: 700; color: var(--primary); font-size: 13px; margin-bottom: 2px; }
   .pt-v { display: block; color: #3B4856; font-size: 12.8px; }
   .audio-note { font-size: 11.8px; color: var(--muted); padding-top: 7px; border-top: 1px dashed #E4E9EF; }
+
+  /* Collapsible verified transcript drawer */
+  details.transcript-box {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-top: 14px; box-shadow: 0 2px 10px rgba(31,50,69,0.03);
+  }
+  details.transcript-box summary {
+    font-size: 13.5px; font-weight: 700; color: var(--primary); cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.transcript-box summary::after { content: "展开对照 ▾"; font-size: 12px; color: var(--muted); font-weight: 500; }
+  details.transcript-box[open] summary::after { content: "收起 ▴"; }
+  .tr-body { margin-top: 11px; padding-top: 10px; border-top: 1px dashed #E2E8EE; display: flex; flex-direction: column; gap: 10px; }
+  .tr-ts { font-size: 11.5px; font-weight: 700; color: #3E565B; margin-bottom: 2px; }
+  .tr-blk p { font-size: 12.6px; color: #3C4956; line-height: 1.62; }
+
   .player-dock {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
     background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -134,24 +159,24 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="hero-kicker">MOBILE VERTICAL FLOW + AUDIO-VISUAL CARD</div>
-    <h1>《精力管理》别再挤时间，你缺的是精力</h1>
-    <div class="hero-sub">来源：B 站「嘟嘟嘟vinky」（05:38） ｜ 单手上下滑阅读 · 默认 1.5x 真人外放</div>
+    <div class="hero-kicker">COMPLETE 4-LAYER EDITION · VERTICAL FLOW + AUDIO</div>
+    <h1>《精力管理》四层精力完整版 + 视听精讲</h1>
+    <div class="hero-sub">原视频：B 站「嘟嘟嘟vinky」（05:38）＋ 原著情绪 / 心智 / 精神三层完整补全 ｜ 默认 1.5x 真人外放</div>
     <div class="hero-actions">
-      <button class="hero-btn primary" onclick="playAllFromStart()">▶ 连续外放听全篇（1.5x 约 2.5 分钟）</button>
-      <a class="hero-btn ghost" href="./index.html?v=5">📚 返回知识库</a>
+      <button class="hero-btn primary" onclick="playAllFromStart()">▶ 连续外放听全篇（1.5x 约 3.9 分钟）</button>
+      <a class="hero-btn ghost" href="./index.html?v=6">📚 返回知识库</a>
       <a class="hero-btn ghost" href="https://b23.tv/qY42DMe" target="_blank" rel="noopener">📺 原视频</a>
     </div>
   </header>
 
   <div class="sec-bar">
-    <h2>一、竖屏一图流思维导图（单手上下滑）</h2>
+    <h2>一、竖屏一图流导图（原视频 + 原著补全 7 块）</h2>
     <span>点任意节点即刻播音</span>
   </div>
 
   <div class="v-hub">
-    <div class="v-hub-t">⚡ 核心总纲：精力管理（Full Engagement）</div>
-    <div class="v-hub-s">人生不是马拉松，而是一连串「高投入 ↔ 主动微恢复」的冲刺；压力 + 恢复 = 成长，断掉假休息。</div>
+    <div class="v-hub-t">⚡ 四层精力金字塔（从下往上撑起状态）</div>
+    <div class="v-hub-s">身体管「量」→ 情绪管「质」→ 心智管「向（聚焦）」→ 精神管「力（意义引擎）」。人生不是马拉松，是冲刺 ↔ 恢复。</div>
   </div>
 
   <section class="v-flow">
@@ -163,13 +188,13 @@
       </div>
       <div class="f-box" onclick="playModule('m1', false)">
         <div class="f-head">
-          <div class="f-title">核心颠覆：四层精力联动模型</div>
+          <div class="f-title">核心颠覆：人生不是马拉松，而是冲刺↔恢复</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m1')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">身体=电量</span><span class="f-tag">情绪=质量</span><span class="f-tag">心智=集中</span><span class="f-tag">精神=意义</span><span class="f-time">00:00 – 00:57</span></div>
-        <div class="f-desc">决定表现的不是时间而是 4 层精力（身体/情绪/心智/精神）；四层联动，缺觉会直接引爆拖延、烦躁与自控崩盘。</div>
+        <div class="f-tags"><span class="f-tag">管精力非管时间</span><span class="f-tag">5 大观念翻转</span><span class="f-tag">压力+恢复=成长</span><span class="src-pill">原视频 00:00–02:22</span></div>
+        <div class="f-desc">彻底告别「从早干到晚直到崩溃」，切换为「高投入 → 主动恢复 → 再投入」；压力加恢复才等于成长。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m1" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -184,13 +209,13 @@
       </div>
       <div class="f-box" onclick="playModule('m2', false)">
         <div class="f-head">
-          <div class="f-title">人生不是马拉松：投入 ↔ 恢复冲刺模型</div>
+          <div class="f-title">两条铁律：四层联动 + 用进废退</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m2')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">投入↔恢复</span><span class="f-tag">压力+恢复=成长</span><span class="f-tag">仪式替代硬扛</span><span class="f-time">00:58 – 02:22</span></div>
-        <div class="f-desc">彻底告别「从早干到晚直到崩溃」，切换 5 大观念：压力加恢复才等于成长，把恢复当成生产力本身。</div>
+        <div class="f-tags"><span class="f-tag">四层缺一不可</span><span class="f-tag">睡够还累=上层漏电</span><span class="f-tag">用进废退</span><span class="src-pill">原视频 02:23–03:29</span></div>
+        <div class="f-desc">身体/情绪/心智/精神四层彼此牵连；精力不仅会过度用光，长期不用也会退化，目标不是省电而是扩容。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m2" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -205,13 +230,13 @@
       </div>
       <div class="f-box" onclick="playModule('m3', false)">
         <div class="f-head">
-          <div class="f-title">两条铁律：为什么睡够 8 小时还是累？</div>
+          <div class="f-title">第 1 层 · 身体精力（量）：底座与微恢复</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m3')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">四层缺一不可</span><span class="f-tag">用进废退</span><span class="f-tag">扩容而非省电</span><span class="f-time">02:23 – 03:29</span></div>
-        <div class="f-desc">睡够还累＝情绪/心智/意义在漏电；精力不仅会用光，长期不用也会退化——目标不是省电，是把容量练大。</div>
+        <div class="f-tags"><span class="f-tag">睡眠是生产系统</span><span class="f-tag">先蛋白后主食</span><span class="f-tag">谷爱凌 10 分钟微恢复</span><span class="f-tag">振荡节律</span><span class="src-pill">原视频 03:30–05:04</span></div>
+        <div class="f-desc">身体是整个金字塔的物理燃料底座；少睡 2 小时净亏效率，顶级高手赢在 90 分钟节律与 10 分钟微恢复。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m3" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -226,13 +251,13 @@
       </div>
       <div class="f-box" onclick="playModule('m4', false)">
         <div class="f-head">
-          <div class="f-title">身体底座与微恢复：高手的振荡节律</div>
+          <div class="f-title">第 2 层 · 情绪精力（质）：四象限与换挡开关</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m4')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">睡眠是生产系统</span><span class="f-tag">微恢复</span><span class="f-tag">谷爱凌 10 分钟法则</span><span class="f-tag">振荡节律</span><span class="f-time">03:30 – 05:04</span></div>
-        <div class="f-desc">少睡 2 小时 ≠ 多出 2 小时产出；高手与普通人的差距往往不在更能拼，而在更会利用碎片间隙做「微恢复」。</div>
+        <div class="f-tags"><span class="f-tag">情绪四象限</span><span class="f-tag">高能负向最烧油</span><span class="f-tag">低能正向才回血</span><span class="f-tag">长呼气换挡</span><span class="src-pill-ext">原著完整补全</span></div>
+        <div class="f-desc">靠焦虑急躁硬顶像挂一档死轰油门，极其烧油；只有主动切进「低能正向（安心松弛）」，身体和脑子才真回血。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m4" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -247,13 +272,13 @@
       </div>
       <div class="f-box" onclick="playModule('m5', false)">
         <div class="f-head">
-          <div class="f-title">拆穿伪休息：停工不等于恢复</div>
+          <div class="f-title">第 3 层 · 心智精力（向）：单任务与拆穿伪休息</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m5')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">质量 > 时长</span><span class="f-tag">切断信息流</span><span class="f-tag">真恢复清单</span><span class="f-time">05:05 – 05:38</span></div>
-        <div class="f-desc">从工作屏幕切到娱乐屏幕，大脑信息流一秒没停；真恢复是散步、闭眼听歌、洗澡等回归自己的低刺激时光。</div>
+        <div class="f-tags"><span class="f-tag">工作记忆仅 3–4 项</span><span class="f-tag">停工≠恢复</span><span class="f-tag">左右脑切换</span><span class="f-tag">现实乐观</span><span class="src-pill-ext">原视频 05:05–05:38 + 原著补全</span></div>
+        <div class="f-desc">前额叶极易被切窗口、事前反刍和刷短视频耗干；真休息不是换块屏幕刷，而是离屏切感官让前额叶离线降温。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m5" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -261,20 +286,20 @@
       </div>
     </div>
         
-    <div class="f-step" id="flow-m6" data-id="m6" style="--c:#8A6B3F;--bg:#F7F3EC">
+    <div class="f-step" id="flow-m6" data-id="m6" style="--c:#4F6272;--bg:#EFF3F6">
       <div class="f-rail">
         <span class="f-dot">06</span>
         <span class="f-line"></span>
       </div>
       <div class="f-box" onclick="playModule('m6', false)">
         <div class="f-head">
-          <div class="f-title">防翻车护栏：高敏感 / 易透支实操版</div>
+          <div class="f-title">第 4 层 · 精神精力（力）：价值观对齐引擎</div>
           <button class="f-play" onclick="event.stopPropagation(); toggleModule('m6')">
             <span class="ico">▶</span>
           </button>
         </div>
-        <div class="f-tags"><span class="f-tag">+10% 微挑战</span><span class="f-tag">微汗即止</span><span class="f-tag">45 分钟离屏</span><span class="f-tag">分层查漏电</span><span class="f-time">一线定制</span></div>
-        <div class="f-desc">不搞熬夜猛冲与高热暴汗；用「45 分钟离屏微恢复 + 先查哪层漏电再对症回血」稳步把电量底盘拉上去。</div>
+        <div class="f-tags"><span class="f-tag">无关玄学</span><span class="f-tag">价值对齐</span><span class="f-tag">拒绝价值内战</span><span class="f-tag">具体小锚点</span><span class="src-pill-ext">原著完整补全</span></div>
+        <div class="f-desc">精神层不是宏大玄学，而是「我正在做的事是否与内心价值观对齐」；一旦价值打架，干 1 小时像干 8 小时。</div>
         <div class="f-foot">
           <span class="f-tip">点卡片听这段</span>
           <a class="f-jump" href="#card-m6" onclick="event.stopPropagation()">看详细拆解 ↓</a>
@@ -282,22 +307,53 @@
       </div>
     </div>
         
+    <div class="f-step" id="flow-m7" data-id="m7" style="--c:#8A6B3F;--bg:#F7F3EC">
+      <div class="f-rail">
+        <span class="f-dot">07</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m7', false)">
+        <div class="f-head">
+          <div class="f-title">10 秒查漏电速查表 + 防透支 3 条护栏</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m7')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">对症止血</span><span class="f-tag">+10% 微挑战</span><span class="f-tag">微汗即止</span><span class="f-tag">45 分钟离屏</span><span class="src-pill">一线定制闭环</span></div>
+        <div class="f-desc">累了别盲目硬撑或乱刷手机：先花 10 秒查是 4 层里的哪一层漏电，再用 3 条底线稳步养大电量底盘。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m7" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
   </section>
 
-  <section class="loop-card">
-    <div class="loop-title">🔋 30 秒电量诊断与真恢复闭环</div>
-    <div class="loop-grid">
-      <div class="loop-cell"><strong>① 犯困发虚</strong>身体底座缺电 → 补觉/吃饱</div>
-      <div class="loop-cell hi"><strong>② 睡够还累</strong>查情绪/心智/意义哪层漏电</div>
-      <div class="loop-cell"><strong>③ 避开伪休息</strong>停刷短视频，不切换屏幕</div>
-      <div class="loop-cell hi"><strong>④ 10 分钟微恢复</strong>闭眼听歌 / 散步 / 慢呼气</div>
-      <div class="loop-cell"><strong>⑤ 45 分钟节律</strong>高投入后主动停下充电</div>
-      <div class="loop-cell"><strong>⑥ +10% 扩容</strong>微挑战 + 恢复，练大电量</div>
+  <section class="diag-card">
+    <div class="diag-title">🔋 10 秒查漏电速查表（觉得累先对表，别用错药）</div>
+    <div class="diag-row">
+      <div class="diag-item" style="--c:#3A4E61">
+        <strong>① 犯困、头昏、发虚 → 第 1 层身体（没电了）</strong>
+        <span class="diag-act">→ 吃顿蛋白质+蔬菜正餐 / 短睡 15 分钟 / 起身走 5 分钟</span>
+      </div>
+      <div class="diag-item" style="--c:#876A5C">
+        <strong>② 紧绷、急躁、怕出错、想逃 → 第 2 层情绪（电变脏了）</strong>
+        <span class="diag-act">→ 吸 4 秒呼 8 秒 ×5 / 离房吹风 / 外放柔和音乐 10 分钟</span>
+      </div>
+      <div class="diag-item" style="--c:#635674">
+        <strong>③ 脑子浆糊、满脑杂念、狂刷手机 → 第 3 层心智（聚焦散了）</strong>
+        <span class="diag-act">→ 杂念倒进备忘录 / 彻底离屏 10 分钟洗澡发呆让前额叶降温</span>
+      </div>
+      <div class="diag-item" style="--c:#4F6272">
+        <strong>④ 不困但觉得“没意思、提不起劲” → 第 4 层精神（方向打架）</strong>
+        <span class="diag-act">→ 别硬逼自律！先问：这件事是在帮我自己，还是演给别人看？</span>
+      </div>
     </div>
   </section>
 
   <div class="sec-bar">
-    <h2>二、逐块详细拆解（含原视频案例与护栏）</h2>
+    <h2>二、逐块详细拆解（明确标出原视频与原著补全）</h2>
     <span>播放时自动同步高亮</span>
   </div>
 
@@ -307,99 +363,122 @@
       <div class="card-top">
         <div class="card-badge">01</div>
         <div class="card-head-text">
-          <h2>核心颠覆：别再挤时间，管好四层精力</h2>
-          <div class="card-meta">原视频时间码：00:00 – 00:57</div>
+          <h2>核心颠覆：人生不是马拉松，而是投入↔恢复</h2>
+          <div class="card-meta">原视频 00:00–02:22</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m1')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">真正决定表现的不是一天有多少小时，而是这 24 小时里你有多少高质量、能集中、愿投入的精力。</div>
-      <ul class="pt-list"><li><span class="pt-k">四层精力各自管什么？</span><span class="pt-v">身体决定「有没有电」、情绪决定「电好不好用」、心智注意力决定「有没有被浪费」、精神意义感决定「愿不愿意长期投入」。</span></li><li><span class="pt-k">四层彼此牵连，绝不孤立</span><span class="pt-v">一次普通的睡眠不足，最后表现出来的不只是困，而是没动力、拖延、烦躁、注意力差、自控力直线下降。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：为什么有时间却动不了？4 层精力金字塔各自的职责与连锁反应。</div>
+      <div class="one-liner">真正决定表现的不是 24 小时，而是你有多少高质量、能集中、愿长期投入的精力。</div>
+      <ul class="pt-list"><li><span class="pt-k">5 大底层观念彻底翻转</span><span class="pt-v">① 管理时间 → 管理精力；② 逃避压力 → 接受适当压力；③ 休息是浪费 → 恢复是生产力；④ 靠自律硬撑 → 靠仪式习惯自动执行；⑤ 靠奖励推 → 靠目标和意义驱动。</span></li><li><span class="pt-k">成长公式：压力 + 恢复 = 成长</span><span class="pt-v">只有压力没恢复＝耗竭崩溃；只有恢复没压力＝能力退化。超出一点舒适区 → 恢复升级 → 再加一点挑战。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：为什么有时间却动不了？全书最值钱的 5 大观念翻转与冲刺恢复模型。</div>
     </article>
         
     <article class="card" id="card-m2" data-id="m2" style="--c:#4A6B62;--bg:#EFF4F2">
       <div class="card-top">
         <div class="card-badge">02</div>
         <div class="card-head-text">
-          <h2>全书灵魂：人生不是马拉松，而是冲刺 + 恢复</h2>
-          <div class="card-meta">原视频时间码：00:58 – 02:22</div>
+          <h2>精力运转两条铁律：查漏电层 + 练大电容量</h2>
+          <div class="card-meta">原视频 02:23–03:29</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m2')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">不是「投入→投入→投入→崩溃」，而是像运动员一样「高投入 → 主动恢复 → 再投入」。</div>
-      <ul class="pt-list"><li><span class="pt-k">5 大底层观念彻底翻转</span><span class="pt-v">① 管理时间 → 管理精力；② 逃避压力 → 接受适当压力；③ 休息是浪费 → 恢复是生产力；④ 靠自律硬撑 → 靠仪式习惯自动执行；⑤ 靠奖励推 → 靠目标意义驱动。</span></li><li><span class="pt-k">成长公式：压力 + 恢复 = 成长</span><span class="pt-v">只有压力没有恢复＝耗竭崩溃；只有恢复没有压力＝能力退化。超出一点舒适区 → 恢复升级 → 再加一点挑战。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：全书最值钱的 5 个观念翻转，以及把运动训练逻辑迁移到工作和专注力的方法。</div>
+      <div class="one-liner">人不是静态电池：既会过度消耗枯竭，也会因为长期逃避不用而萎缩退化。</div>
+      <ul class="pt-list"><li><span class="pt-k">铁律一：四层联动，睡够 8 小时照样可能累</span><span class="pt-v">睡眠主要修身体电量；若你焦虑、觉得做事没意义、手机不停打断，情绪/心智/精神三层仍在疯狂漏电。</span></li><li><span class="pt-k">铁律二：用进废退，扩容而非省电</span><span class="pt-v">长期只刷短视频 → 深度专注力退化；遇不舒服就逃避 → 情绪耐受度越降越低。精力管理的核心是提高容量。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：拆穿“躺平不动就能攒精力”的误区，看清四层联动的底层关系。</div>
     </article>
         
     <article class="card" id="card-m3" data-id="m3" style="--c:#3A4E61;--bg:#EEF2F6">
       <div class="card-top">
         <div class="card-badge">03</div>
         <div class="card-head-text">
-          <h2>精力运转两条铁律：查漏电 + 练容量</h2>
-          <div class="card-meta">原视频时间码：02:23 – 03:29</div>
+          <h2>第 1 层 · 身体精力（Physical）——决定「有多少电」</h2>
+          <div class="card-meta">原视频 03:30–05:04</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m3')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">人不是静态电池：既会过度消耗而枯竭，也会因为长期逃避不用而萎缩退化。</div>
-      <ul class="pt-list"><li><span class="pt-k">原则一：为什么睡够 8 小时依然没精神？</span><span class="pt-v">睡眠只修「身体电量」；如果你焦虑、觉得做事没意义、手机反复打断，情绪/心智/精神三层仍在疯狂漏电。</span></li><li><span class="pt-k">原则二：长期不用也会下降（用进废退）</span><span class="pt-v">长期只刷短视频 → 深度专注力退化；遇不舒服就逃避 → 情绪耐受度越降越低。精力管理不是尽量少消耗，而是扩容。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：精准定位自己「睡够却累」的漏电层，以及为什么不能靠彻底躺平来养出高精力。</div>
+      <div class="one-liner">身体精力管「量」：睡眠不是奖励而是生产零件，微恢复效率决定你的续航天花板。</div>
+      <ul class="pt-list"><li><span class="pt-k">底座 5 要素与稳血糖吃法</span><span class="pt-v">睡眠、饮食、运动、呼吸、恢复节律。正餐按「蛋白质 + 蔬菜 → 最后主食」吃，避免精碳水让血糖坐过山车引发餐后断崖困倦。</span></li><li><span class="pt-k">少睡 2 小时 ≠ 多赚 2 小时</span><span class="pt-v">熬夜换来第二天速度慢、注意力散、情绪脆、出错多，做同样的事花更久，总有效产出反而是亏的。</span></li><li><span class="pt-k">振荡节律与碎片微恢复</span><span class="pt-v">职业运动员（如谷爱凌：只要有 >10 分钟空隙就小睡回血）每投入 45–90 分钟就用极短间隙调呼吸、松身体、清注意力。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：身体底座 5 杠杆、稳血糖策略，以及像顶级运动员一样用 10 分钟微恢复。</div>
     </article>
         
     <article class="card" id="card-m4" data-id="m4" style="--c:#876A5C;--bg:#F5F1EE">
       <div class="card-top">
         <div class="card-badge">04</div>
         <div class="card-head-text">
-          <h2>身体底座 + 顶级高手的「微恢复」秘密</h2>
-          <div class="card-meta">原视频时间码：03:30 – 05:04</div>
+          <h2>第 2 层 · 情绪精力（Emotional）——决定「电好不好用」</h2>
+          <div class="card-meta">原著完整补全</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m4')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">睡眠不是做完事的奖励，而是生产系统的核心零件；高手赢在极高的恢复效率。</div>
-      <ul class="pt-list"><li><span class="pt-k">身体底座 5 要素</span><span class="pt-v">睡眠、饮食、运动、呼吸、恢复节律。少睡 2 小时换来第二天速度慢、易躁、出错多，总产出反而是亏的。</span></li><li><span class="pt-k">振荡节律 & 碎片微恢复</span><span class="pt-v">职业运动员（如谷爱凌：只要有 >10 分钟空隙就小睡回血）会在极短间隙调呼吸、松身体、清注意力，再重回高投入状态。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：打破“熬夜多干两小时”幻觉，把 10 分钟碎片变成高效回血站。</div>
+      <div class="one-liner">情绪精力管「质」：把伤机器的高压焦虑电，转换成顺滑好用的稳压电。</div>
+      <ul class="pt-list"><li><span class="pt-k">看懂情绪四象限（精准定位自己）</span><span class="pt-v">① 高能正向（平静笃定/好奇）＝最佳表现区；② 高能负向（焦虑/急躁/愤怒硬扛）＝最烧油的生存耗竭区；③ 低能负向（空虚/自责/麻木）＝瘫痪区；④ 低能正向（安心/松弛/不被催）＝唯一真恢复区。</span></li><li><span class="pt-k">30 秒物理换挡开关</span><span class="pt-v">发现自己越想越急时，别硬讲道理：立刻做 5 次「吸 4 秒、呼 8 秒」长呼气拉起副交感神经，离开当前房间走 3 分钟，或外放 10 分钟柔和音乐。</span></li><li><span class="pt-k">把「无目的小愉悦」当正经变压器</span><span class="pt-v">留出不被催促的干饭、喜欢的音乐、入迷看几页闲书——愉悦不是贪玩，是让情绪精力回正的核心杠杆。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：补全原视频没展开的情绪四象限，跳出「高压焦虑 ↔ 瘫痪自责」的负向死循环。</div>
     </article>
         
     <article class="card" id="card-m5" data-id="m5" style="--c:#635674;--bg:#F3F1F6">
       <div class="card-top">
         <div class="card-badge">05</div>
         <div class="card-head-text">
-          <h2>排雷必看：为什么刷 2 小时手机反而更累？</h2>
-          <div class="card-meta">原视频时间码：05:05 – 05:38</div>
+          <h2>第 3 层 · 心智精力（Mental）——决定「电有没有被浪费」</h2>
+          <div class="card-meta">原视频 05:05–05:38 + 原著补全</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m5')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">休息的质量远比时长重要——停止工作 ≠ 恢复，切换屏幕只是换种方式耗电。</div>
-      <ul class="pt-list"><li><span class="pt-k">为什么刷完短视频/社媒脑子更沉？</span><span class="pt-v">身体躺着没工作，但大脑仍在高密度接收信息、起伏情绪，心智系统根本没有下班。</span></li><li><span class="pt-k">高性价比「真恢复」动作</span><span class="pt-v">散步吹风、闭眼听柔和音乐、洗热水澡、轻度运动、和舒服的人聊天——共同点是切断外部信息轰炸、把注意力收回到自己身上。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：分清「真回血」与「假休息」，不再花两小时刷手机越休越虚。</div>
+      <div class="one-liner">心智精力管「聚焦度」：停止工作绝不等于恢复，从工作屏切到娱乐屏仍在持续耗电。</div>
+      <ul class="pt-list"><li><span class="pt-k">拆穿「假休息」陷阱（原视频 05:05）</span><span class="pt-v">躺着刷 2 小时短视频/社媒，身体没工作但大脑高强度接收信息，心智一秒没停，越休越沉。</span></li><li><span class="pt-k">给前额叶减负的 3 个硬动作</span><span class="pt-v">① 单任务时间盒 + 杂念全倒进唯一备忘录（堵住开放循环与反刍）；② 用「左右脑切换」真休息（干完逻辑活去散步、洗澡、闭眼发呆、听无歌词音乐）；③ 现实乐观：只写「客观事实 + 眼前最小一步」。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：原视频伪休息排雷 + 原著完整心智聚焦与左右脑降温法。</div>
     </article>
         
-    <article class="card" id="card-m6" data-id="m6" style="--c:#8A6B3F;--bg:#F7F3EC">
+    <article class="card" id="card-m6" data-id="m6" style="--c:#4F6272;--bg:#EFF3F6">
       <div class="card-top">
         <div class="card-badge">06</div>
         <div class="card-head-text">
-          <h2>专属护栏：易疲劳 / 高敏感体质的 3 条底线</h2>
-          <div class="card-meta">原视频时间码：一线定制</div>
+          <h2>第 4 层 · 精神精力（Spiritual）——决定「愿不愿意长期投入」</h2>
+          <div class="card-meta">原著完整补全</div>
         </div>
         <button class="btn-play-one" onclick="toggleModule('m6')">
           <span class="ico">▶</span><span class="lbl">听这段</span>
         </button>
       </div>
-      <div class="one-liner">精力扩容靠的是稳定节奏，而不是靠狠逼自己一口气透支。</div>
-      <ul class="pt-list"><li><span class="pt-k">护栏 ①：适当压力＝只多迈 10%</span><span class="pt-v">训练体能选凉爽透气、中低强度、微汗即止；做事别一次堆满全天高难度任务，避免压力过载反噬恢复。</span></li><li><span class="pt-k">护栏 ②：把微恢复做成固定仪式</span><span class="pt-v">每专注 45–60 分钟，哪怕没做完也离开屏幕 5–10 分钟，喝水、远眺、慢呼气，把恢复当正经任务执行。</span></li><li><span class="pt-k">护栏 ③：累了先花 10 秒查是哪层漏电</span><span class="pt-v">发困发虚 → 补觉吃饭；脑乱情绪堵 → 立刻断掉短视频信息流，闭眼外放 10 分钟轻音乐或出门散步。</span></li></ul>
-      <div class="audio-note">🎧 核心听点：避开「猛冲透支」和「假休息」两大坑，用极低阻力节奏把日常精力稳稳养起来。</div>
+      <div class="one-liner">精神精力管「深层驱动力」：不靠先想出拯救世界的终极答案，靠每天做真心认同的事。</div>
+      <ul class="pt-list"><li><span class="pt-k">为什么睡够了也不困，却浑身提不起劲？</span><span class="pt-v">当你被迫做违背内心价值观的事（比如看重真诚助人却被迫制造焦虑逼单），就会爆发剧烈「价值内战」，瞬间抽干前三层电量。</span></li><li><span class="pt-k">防完美主义的充能法则</span><span class="pt-v">不需要宏大终极意义！一个极具体且你真心认同的锚点（如经济独立、做对口的事、搭安心小窝）就是顶级能源；每天留 10–15 分钟做纯粹滋养自己的小事，常问「这是帮自己，还是演给别人看」。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：补全原视频未展开的精神层——如何消除价值内战、用具体锚点点亮长期动力。</div>
+    </article>
+        
+    <article class="card" id="card-m7" data-id="m7" style="--c:#8A6B3F;--bg:#F7F3EC">
+      <div class="card-top">
+        <div class="card-badge">07</div>
+        <div class="card-head-text">
+          <h2>实操收口：10 秒查漏电速查 + 易透支 3 护栏</h2>
+          <div class="card-meta">一线定制闭环</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m7')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">精力扩容靠的是稳定节律与对症止血，而不是靠狠逼自己一口气透支。</div>
+      <ul class="pt-list"><li><span class="pt-k">护栏 ①：适当压力＝只多迈 10%</span><span class="pt-v">体能训练保持凉爽透气、中低强度、微汗即止；日常不把全天塞满高难任务，防止压力过载反噬恢复。</span></li><li><span class="pt-k">护栏 ②：把微恢复做成固定触发器</span><span class="pt-v">每专注 45–60 分钟强制离屏 5–10 分钟，喝水、远眺、慢呼气，把恢复当正经任务执行。</span></li><li><span class="pt-k">护栏 ③：先查哪层漏电，再对症回血</span><span class="pt-v">困虚 → 补觉吃蛋白；紧绷急躁 → 长呼气吹风听歌；脑乱刷手机 → 倒空杂念离屏发呆；空洞没劲 → 核对是否违背本心。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：随身 10 秒诊断口诀 + 易疲劳/高敏感体质的 3 条安全护栏。</div>
     </article>
         
   </section>
+
+  <details class="transcript-box">
+    <summary>📄 原视频校对版完整口播稿（00:00–05:38，零删减对照）</summary>
+    <div class="tr-body">
+      <div class="tr-blk"><div class="tr-ts">00:00 – 00:57</div><p>为什么明明有时间却没有精力做事？为什么休息了还是感觉累？为什么有些人工作很多却能长期保持状态？真正决定表现的不是时间，而是精力。我们真正需要管理的是：一天 24 小时里你有多少能量、什么质量的能量、能不能集中起来、以及愿不愿意投入到重要的事上。一个人想长期保持高表现，需要管理四层精力：身体、情绪、心智、精神。身体决定你有没有能量，情绪决定这个能量好不好用，注意力决定能量有没有被浪费，意义感决定你愿不愿意长期投入。这四个系统彼此影响——一次简单的睡眠不足，最后会表现成没动力、拖延、烦躁、注意力差、自控力差，不只是困。</p></div><div class="tr-blk"><div class="tr-ts">00:58 – 02:22</div><p>这本书最重要的思想是：人生不是马拉松，而应该是一系列的冲刺。我们通常理解的高效是从 8:30 一路工作到晚上、中午边吃边干，好像停下来就是浪费时间。但作者认为应该完全反过来，新模型是「投入 → 恢复 → 投入 → 恢复」，而不是「投入、投入、投入、最后崩溃」。五个观念切换：管理时间 → 管理精力；避免压力 → 主动接受适当压力；休息浪费时间 → 恢复本身就是生产力；靠自律硬扛 → 靠仪式习惯自动执行；靠奖励推动 → 靠目标和意义驱动。主动接受压力不是长期焦虑过劳，而是「压力 + 恢复 = 成长」：只有压力没恢复会耗竭，只有恢复没压力会退化。把运动训练的逻辑搬到了工作、情绪、专注力和意志品质上。</p></div><div class="tr-blk"><div class="tr-ts">02:23 – 03:29</div><p>书里的核心原则：第一，精力不是一种东西，而是身体、情绪、心智、意义四种，缺一块都会限制你。为什么睡够 8 小时还是没精神？因为睡眠主要解决身体恢复，如果你焦虑、觉得工作没意义、手机不停打断、每天做讨厌的事，情绪/心智/精神层面仍在大量流失能量。第二，精力既会因为过度使用下降，也会因为不用而下降。人不是简单电池——肌肉长期不用会萎缩，长期只看短视频就很难持续专注，遇到不舒服就逃避、情绪耐受就会越来越低。精力管理不是尽量少消耗，而是提高你的容量。</p></div><div class="tr-blk"><div class="tr-ts">03:30 – 05:04</div><p>第一种精力是身体精力，这是整个系统的底座，一句话就是“你有多少电”，主要受睡眠、饮食、运动、呼吸、恢复节律影响。身体底座不足，上面三层都会受影响。睡眠不是奖励，而是生产系统的一部分——少睡 2 小时不等于多出 2 小时产出，反而让第二天能量、注意力、情绪稳定和工作速度全线下降。真正厉害的还有「微恢复」：研究职业运动员发现，高手与普通人的差异往往不是更能拼，而是更会恢复（如谷爱凌采访提到，生活中超过 10 分钟的空隙都会用来小睡恢复）。比赛间隙用极短时间调呼吸、松身体、重置注意力、恢复情绪再重回高投入，这叫「振荡节律」。</p></div><div class="tr-blk"><div class="tr-ts">05:05 – 05:38</div><p>休息质量比休息时长更重要。很多人刷手机两小时反而更累，因为停止工作不等于恢复——下班刷小红书或短视频，身体没工作但大脑还在持续接收信息，心智系统根本没停下来。真正的恢复应该是散步、闭眼听音乐、聊天、运动、洗澡等让你专注于自己的时光，而不是简单地从工作屏幕切换到娱乐屏幕。</p></div>
+    </div>
+  </details>
 </div>
 
 <div class="player-dock">
@@ -425,9 +504,9 @@
 <audio id="player" playsinline webkit-playsinline preload="metadata"></audio>
 
 <script>
-const ORDER = ["m1","m2","m3","m4","m5","m6"];
-const TITLES = {"m1": "01 · 核心颠覆：四层精力联动模型", "m2": "02 · 人生不是马拉松：投入 ↔ 恢复冲刺模型", "m3": "03 · 两条铁律：为什么睡够 8 小时还是累？", "m4": "04 · 身体底座与微恢复：高手的振荡节律", "m5": "05 · 拆穿伪休息：停工不等于恢复", "m6": "06 · 防翻车护栏：高敏感 / 易透支实操版"};
-const AUDIO_URLS = {"m1":"./audio/energy/m1.mp3","m2":"./audio/energy/m2.mp3","m3":"./audio/energy/m3.mp3","m4":"./audio/energy/m4.mp3","m5":"./audio/energy/m5.mp3","m6":"./audio/energy/m6.mp3"};
+const ORDER = ["m1", "m2", "m3", "m4", "m5", "m6", "m7"];
+const TITLES = {"m1": "01 · 核心颠覆：人生不是马拉松，而是冲刺↔恢复", "m2": "02 · 两条铁律：四层联动 + 用进废退", "m3": "03 · 第 1 层 · 身体精力（量）：底座与微恢复", "m4": "04 · 第 2 层 · 情绪精力（质）：四象限与换挡开关", "m5": "05 · 第 3 层 · 心智精力（向）：单任务与拆穿伪休息", "m6": "06 · 第 4 层 · 精神精力（力）：价值观对齐引擎", "m7": "07 · 10 秒查漏电速查表 + 防透支 3 条护栏"};
+const AUDIO_URLS = {"m1":"./audio/energy/m1.mp3?v=2","m2":"./audio/energy/m2.mp3?v=2","m3":"./audio/energy/m3.mp3?v=2","m4":"./audio/energy/m4.mp3?v=2","m5":"./audio/energy/m5.mp3?v=2","m6":"./audio/energy/m6.mp3?v=2","m7":"./audio/energy/m7.mp3?v=2"};
 function getAudioUrl(id) { return AUDIO_URLS[id]; }
 
 const audio = document.getElementById("player");
@@ -496,45 +575,29 @@ function playModule(id, scrollToFlow = false) {
 }
 
 function toggleModule(id) {
-  if (currentId === id && !audio.paused) {
-    audio.pause();
-  } else {
-    playModule(id, false);
-  }
+  if (currentId === id && !audio.paused) { audio.pause(); }
+  else { playModule(id, false); }
 }
-
 function playAllFromStart() { playModule(ORDER[0], true); }
-
 function toggleMainPlay() {
   if (!currentId) { playModule(ORDER[0], true); return; }
   if (audio.paused) {
     audio.playbackRate = RATES[rateIdx];
     const p = audio.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(err => syncUI(false, "播放受限：" + (err.message || err.name)));
-    }
-  } else {
-    audio.pause();
-  }
+    if (p && typeof p.catch === "function") p.catch(err => syncUI(false, "播放受限：" + (err.message || err.name)));
+  } else { audio.pause(); }
 }
-
 function stepTrack(delta) {
   const idx = currentId ? ORDER.indexOf(currentId) : 0;
-  const next = (idx + delta + ORDER.length) % ORDER.length;
-  playModule(ORDER[next], true);
+  playModule(ORDER[(idx + delta + ORDER.length) % ORDER.length], true);
 }
-
 function cycleRate() {
   rateIdx = (rateIdx + 1) % RATES.length;
-  const r = RATES[rateIdx];
-  audio.playbackRate = r;
-  btnRate.textContent = r + "x";
+  audio.playbackRate = RATES[rateIdx];
+  btnRate.textContent = RATES[rateIdx] + "x";
 }
-
 function seekAudio(pct) {
-  if (isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime = (pct / 100) * audio.duration;
-  }
+  if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (pct / 100) * audio.duration;
 }
 
 audio.addEventListener("loadedmetadata", () => {
@@ -553,11 +616,8 @@ audio.addEventListener("timeupdate", () => {
 });
 audio.addEventListener("ended", () => {
   const idx = ORDER.indexOf(currentId);
-  if (idx >= 0 && idx < ORDER.length - 1) {
-    playModule(ORDER[idx + 1], true);
-  } else {
-    syncUI(false, "全篇 6 段已播放完毕");
-  }
+  if (idx >= 0 && idx < ORDER.length - 1) playModule(ORDER[idx + 1], true);
+  else syncUI(false, "全篇 7 段已播放完毕");
 });
 </script>
 </body>
