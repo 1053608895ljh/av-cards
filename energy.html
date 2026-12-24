@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>《精力管理》竖屏思维导图 + 视听精讲</title>
+<style>
+  :root {
+    --bg: #F5F7F9; --surface: #FFFFFF; --ink: #222B35;
+    --muted: #667483; --primary: #23384D; --line: #E2E8EE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.58; padding-bottom: 112px; overflow-x: hidden;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 24px; }
+  .hero {
+    background: linear-gradient(135deg, #2D4A47 0%, #23384D 100%);
+    color: #fff; border-radius: 16px; padding: 18px 16px 16px;
+    box-shadow: 0 8px 24px rgba(35,56,77,0.16); margin-bottom: 14px;
+  }
+  .hero-kicker { font-size: 10.5px; letter-spacing: 1.8px; color: #B8D5CE; font-weight: 600; margin-bottom: 5px; }
+  .hero h1 { font-size: 19px; line-height: 1.35; margin-bottom: 6px; font-weight: 700; }
+  .hero-sub { font-size: 12.5px; color: #DCE7EF; margin-bottom: 13px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 5px; border: none; border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .hero-btn:active { transform: scale(0.97); }
+  .hero-btn.primary { background: #FFFFFF; color: #1F3245; }
+  .hero-btn.ghost { background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.24); }
+  .sec-bar { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 2px 10px; }
+  .sec-bar h2 { font-size: 15px; font-weight: 700; color: var(--primary); }
+  .sec-bar span { font-size: 11.5px; color: var(--muted); }
+  .v-hub {
+    background: #FFFFFF; border: 1.5px solid #D3DCE5; border-left: 5px solid #2D4A47;
+    border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 3px 12px rgba(31,50,69,0.05);
+  }
+  .v-hub-t { font-size: 14.5px; font-weight: 700; color: #1F3245; margin-bottom: 3px; }
+  .v-hub-s { font-size: 12.5px; color: #526273; }
+  .v-flow { display: flex; flex-direction: column; }
+  .f-step { display: flex; align-items: stretch; gap: 10px; }
+  .f-rail { flex: 0 0 28px; display: flex; flex-direction: column; align-items: center; }
+  .f-dot {
+    width: 28px; height: 28px; border-radius: 9px; background: var(--c); color: #fff; font-size: 12px;
+    font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(31,50,69,0.14); z-index: 2;
+  }
+  .f-line { flex: 1; width: 2px; background: #CFD8E2; margin: 4px 0; }
+  .f-step:last-child .f-line { display: none; }
+  .f-box {
+    flex: 1; min-width: 0; background: #FFFFFF; border: 1.5px solid var(--line);
+    border-left: 3.5px solid var(--c); border-radius: 13px; padding: 11px 12px 10px; margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(31,50,69,0.04); cursor: pointer;
+    transition: border-color .18s, box-shadow .18s, background .18s;
+  }
+  .f-step.active .f-box { border-color: var(--c); background: var(--bg); box-shadow: 0 6px 20px rgba(35,56,77,0.12); }
+  .f-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .f-title { font-size: 14.5px; font-weight: 700; color: #1F3245; line-height: 1.35; }
+  .f-play {
+    flex: 0 0 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--c); background: var(--bg);
+    color: var(--c); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .f-step.active .f-play { background: var(--c); color: #fff; }
+  .f-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
+  .f-tag { font-size: 11px; font-weight: 600; color: var(--c); background: var(--bg); padding: 2px 7px; border-radius: 5px; }
+  .f-step.active .f-tag { background: rgba(255,255,255,0.85); }
+  .f-time { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .f-desc { font-size: 12.8px; color: #3D4B59; line-height: 1.5; margin-bottom: 6px; }
+  .f-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding-top: 5px; border-top: 1px dashed #E5EBF0; }
+  .f-tip { color: var(--muted); }
+  .f-jump { color: var(--c); font-weight: 600; text-decoration: none; }
+  .loop-card {
+    background: #FFFFFF; border: 1.5px solid #D4E0DC; border-radius: 14px;
+    padding: 13px 13px 12px; margin-top: 4px; margin-bottom: 16px; box-shadow: 0 3px 12px rgba(31,50,69,0.04);
+  }
+  .loop-title { font-size: 13.8px; font-weight: 700; color: #23384D; margin-bottom: 9px; }
+  .loop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .loop-cell { background: #F6F8FA; border: 1px solid #E4EAF0; border-radius: 9px; padding: 8px 9px; font-size: 12px; color: #3A4754; }
+  .loop-cell strong { display: block; font-size: 12.5px; color: #1F3245; margin-bottom: 2px; }
+  .loop-cell.hi { background: #EDF4F2; border-color: #BCD2CC; }
+  .card {
+    background: var(--surface); border-radius: 15px; border: 1.5px solid var(--line);
+    border-top: 4px solid var(--c); padding: 14px 14px 13px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(31,50,69,0.04);
+  }
+  .card.active { border-color: var(--c); box-shadow: 0 7px 24px rgba(35,56,77,0.12); }
+  .card-top { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+  .card-badge {
+    flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--c); color: #fff;
+    font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .card-head-text { flex: 1; min-width: 0; }
+  .card-head-text h2 { font-size: 15px; line-height: 1.35; color: var(--primary); }
+  .card-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .btn-play-one {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--c);
+    background: var(--bg); color: var(--c); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .card.active .btn-play-one { background: var(--c); color: #fff; }
+  .one-liner {
+    background: var(--bg); border-left: 3px solid var(--c); border-radius: 8px;
+    padding: 8px 11px; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 10px;
+  }
+  .pt-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+  .pt-list li { background: #FAFBFD; border: 1px solid #ECF0F4; border-radius: 9px; padding: 8px 10px; }
+  .pt-k { display: block; font-weight: 700; color: var(--primary); font-size: 13px; margin-bottom: 2px; }
+  .pt-v { display: block; color: #3B4856; font-size: 12.8px; }
+  .audio-note { font-size: 11.8px; color: var(--muted); padding-top: 7px; border-top: 1px dashed #E4E9EF; }
+  .player-dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #DCE3EB; box-shadow: 0 -6px 22px rgba(24,39,58,0.09);
+    padding: 8px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+  .dock-inner { max-width: 720px; margin: 0 auto; }
+  .dock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .dock-info { flex: 1; min-width: 0; }
+  .dock-title { font-size: 12.8px; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-time { font-size: 11px; color: var(--muted); }
+  .dock-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ctrl {
+    border: 1px solid #D5DEE7; background: #F4F7FA; color: var(--primary); border-radius: 99px;
+    height: 32px; padding: 0 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ctrl.main { background: var(--primary); border-color: var(--primary); color: #fff; padding: 0 13px; }
+  .prog-row input[type=range] { width: 100%; accent-color: #23384D; height: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-kicker">MOBILE VERTICAL FLOW + AUDIO-VISUAL CARD</div>
+    <h1>《精力管理》别再挤时间，你缺的是精力</h1>
+    <div class="hero-sub">来源：B 站「嘟嘟嘟vinky」（05:38） ｜ 单手上下滑阅读 · 默认 1.5x 真人外放</div>
+    <div class="hero-actions">
+      <button class="hero-btn primary" onclick="playAllFromStart()">▶ 连续外放听全篇（1.5x 约 2.5 分钟）</button>
+      <a class="hero-btn ghost" href="./index.html?v=5">📚 返回知识库</a>
+      <a class="hero-btn ghost" href="https://b23.tv/qY42DMe" target="_blank" rel="noopener">📺 原视频</a>
+    </div>
+  </header>
+
+  <div class="sec-bar">
+    <h2>一、竖屏一图流思维导图（单手上下滑）</h2>
+    <span>点任意节点即刻播音</span>
+  </div>
+
+  <div class="v-hub">
+    <div class="v-hub-t">⚡ 核心总纲：精力管理（Full Engagement）</div>
+    <div class="v-hub-s">人生不是马拉松，而是一连串「高投入 ↔ 主动微恢复」的冲刺；压力 + 恢复 = 成长，断掉假休息。</div>
+  </div>
+
+  <section class="v-flow">
+    
+    <div class="f-step" id="flow-m1" data-id="m1" style="--c:#3E565B;--bg:#EFF3F4">
+      <div class="f-rail">
+        <span class="f-dot">01</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m1', false)">
+        <div class="f-head">
+          <div class="f-title">核心颠覆：四层精力联动模型</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m1')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">身体=电量</span><span class="f-tag">情绪=质量</span><span class="f-tag">心智=集中</span><span class="f-tag">精神=意义</span><span class="f-time">00:00 – 00:57</span></div>
+        <div class="f-desc">决定表现的不是时间而是 4 层精力（身体/情绪/心智/精神）；四层联动，缺觉会直接引爆拖延、烦躁与自控崩盘。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m1" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+    <div class="f-step" id="flow-m2" data-id="m2" style="--c:#4A6B62;--bg:#EFF4F2">
+      <div class="f-rail">
+        <span class="f-dot">02</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m2', false)">
+        <div class="f-head">
+          <div class="f-title">人生不是马拉松：投入 ↔ 恢复冲刺模型</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m2')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">投入↔恢复</span><span class="f-tag">压力+恢复=成长</span><span class="f-tag">仪式替代硬扛</span><span class="f-time">00:58 – 02:22</span></div>
+        <div class="f-desc">彻底告别「从早干到晚直到崩溃」，切换 5 大观念：压力加恢复才等于成长，把恢复当成生产力本身。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m2" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+    <div class="f-step" id="flow-m3" data-id="m3" style="--c:#3A4E61;--bg:#EEF2F6">
+      <div class="f-rail">
+        <span class="f-dot">03</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m3', false)">
+        <div class="f-head">
+          <div class="f-title">两条铁律：为什么睡够 8 小时还是累？</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m3')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">四层缺一不可</span><span class="f-tag">用进废退</span><span class="f-tag">扩容而非省电</span><span class="f-time">02:23 – 03:29</span></div>
+        <div class="f-desc">睡够还累＝情绪/心智/意义在漏电；精力不仅会用光，长期不用也会退化——目标不是省电，是把容量练大。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m3" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+    <div class="f-step" id="flow-m4" data-id="m4" style="--c:#876A5C;--bg:#F5F1EE">
+      <div class="f-rail">
+        <span class="f-dot">04</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m4', false)">
+        <div class="f-head">
+          <div class="f-title">身体底座与微恢复：高手的振荡节律</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m4')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">睡眠是生产系统</span><span class="f-tag">微恢复</span><span class="f-tag">谷爱凌 10 分钟法则</span><span class="f-tag">振荡节律</span><span class="f-time">03:30 – 05:04</span></div>
+        <div class="f-desc">少睡 2 小时 ≠ 多出 2 小时产出；高手与普通人的差距往往不在更能拼，而在更会利用碎片间隙做「微恢复」。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m4" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+    <div class="f-step" id="flow-m5" data-id="m5" style="--c:#635674;--bg:#F3F1F6">
+      <div class="f-rail">
+        <span class="f-dot">05</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m5', false)">
+        <div class="f-head">
+          <div class="f-title">拆穿伪休息：停工不等于恢复</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m5')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">质量 > 时长</span><span class="f-tag">切断信息流</span><span class="f-tag">真恢复清单</span><span class="f-time">05:05 – 05:38</span></div>
+        <div class="f-desc">从工作屏幕切到娱乐屏幕，大脑信息流一秒没停；真恢复是散步、闭眼听歌、洗澡等回归自己的低刺激时光。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m5" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+    <div class="f-step" id="flow-m6" data-id="m6" style="--c:#8A6B3F;--bg:#F7F3EC">
+      <div class="f-rail">
+        <span class="f-dot">06</span>
+        <span class="f-line"></span>
+      </div>
+      <div class="f-box" onclick="playModule('m6', false)">
+        <div class="f-head">
+          <div class="f-title">防翻车护栏：高敏感 / 易透支实操版</div>
+          <button class="f-play" onclick="event.stopPropagation(); toggleModule('m6')">
+            <span class="ico">▶</span>
+          </button>
+        </div>
+        <div class="f-tags"><span class="f-tag">+10% 微挑战</span><span class="f-tag">微汗即止</span><span class="f-tag">45 分钟离屏</span><span class="f-tag">分层查漏电</span><span class="f-time">一线定制</span></div>
+        <div class="f-desc">不搞熬夜猛冲与高热暴汗；用「45 分钟离屏微恢复 + 先查哪层漏电再对症回血」稳步把电量底盘拉上去。</div>
+        <div class="f-foot">
+          <span class="f-tip">点卡片听这段</span>
+          <a class="f-jump" href="#card-m6" onclick="event.stopPropagation()">看详细拆解 ↓</a>
+        </div>
+      </div>
+    </div>
+        
+  </section>
+
+  <section class="loop-card">
+    <div class="loop-title">🔋 30 秒电量诊断与真恢复闭环</div>
+    <div class="loop-grid">
+      <div class="loop-cell"><strong>① 犯困发虚</strong>身体底座缺电 → 补觉/吃饱</div>
+      <div class="loop-cell hi"><strong>② 睡够还累</strong>查情绪/心智/意义哪层漏电</div>
+      <div class="loop-cell"><strong>③ 避开伪休息</strong>停刷短视频，不切换屏幕</div>
+      <div class="loop-cell hi"><strong>④ 10 分钟微恢复</strong>闭眼听歌 / 散步 / 慢呼气</div>
+      <div class="loop-cell"><strong>⑤ 45 分钟节律</strong>高投入后主动停下充电</div>
+      <div class="loop-cell"><strong>⑥ +10% 扩容</strong>微挑战 + 恢复，练大电量</div>
+    </div>
+  </section>
+
+  <div class="sec-bar">
+    <h2>二、逐块详细拆解（含原视频案例与护栏）</h2>
+    <span>播放时自动同步高亮</span>
+  </div>
+
+  <section>
+    
+    <article class="card" id="card-m1" data-id="m1" style="--c:#3E565B;--bg:#EFF3F4">
+      <div class="card-top">
+        <div class="card-badge">01</div>
+        <div class="card-head-text">
+          <h2>核心颠覆：别再挤时间，管好四层精力</h2>
+          <div class="card-meta">原视频时间码：00:00 – 00:57</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m1')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">真正决定表现的不是一天有多少小时，而是这 24 小时里你有多少高质量、能集中、愿投入的精力。</div>
+      <ul class="pt-list"><li><span class="pt-k">四层精力各自管什么？</span><span class="pt-v">身体决定「有没有电」、情绪决定「电好不好用」、心智注意力决定「有没有被浪费」、精神意义感决定「愿不愿意长期投入」。</span></li><li><span class="pt-k">四层彼此牵连，绝不孤立</span><span class="pt-v">一次普通的睡眠不足，最后表现出来的不只是困，而是没动力、拖延、烦躁、注意力差、自控力直线下降。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：为什么有时间却动不了？4 层精力金字塔各自的职责与连锁反应。</div>
+    </article>
+        
+    <article class="card" id="card-m2" data-id="m2" style="--c:#4A6B62;--bg:#EFF4F2">
+      <div class="card-top">
+        <div class="card-badge">02</div>
+        <div class="card-head-text">
+          <h2>全书灵魂：人生不是马拉松，而是冲刺 + 恢复</h2>
+          <div class="card-meta">原视频时间码：00:58 – 02:22</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m2')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">不是「投入→投入→投入→崩溃」，而是像运动员一样「高投入 → 主动恢复 → 再投入」。</div>
+      <ul class="pt-list"><li><span class="pt-k">5 大底层观念彻底翻转</span><span class="pt-v">① 管理时间 → 管理精力；② 逃避压力 → 接受适当压力；③ 休息是浪费 → 恢复是生产力；④ 靠自律硬撑 → 靠仪式习惯自动执行；⑤ 靠奖励推 → 靠目标意义驱动。</span></li><li><span class="pt-k">成长公式：压力 + 恢复 = 成长</span><span class="pt-v">只有压力没有恢复＝耗竭崩溃；只有恢复没有压力＝能力退化。超出一点舒适区 → 恢复升级 → 再加一点挑战。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：全书最值钱的 5 个观念翻转，以及把运动训练逻辑迁移到工作和专注力的方法。</div>
+    </article>
+        
+    <article class="card" id="card-m3" data-id="m3" style="--c:#3A4E61;--bg:#EEF2F6">
+      <div class="card-top">
+        <div class="card-badge">03</div>
+        <div class="card-head-text">
+          <h2>精力运转两条铁律：查漏电 + 练容量</h2>
+          <div class="card-meta">原视频时间码：02:23 – 03:29</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m3')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">人不是静态电池：既会过度消耗而枯竭，也会因为长期逃避不用而萎缩退化。</div>
+      <ul class="pt-list"><li><span class="pt-k">原则一：为什么睡够 8 小时依然没精神？</span><span class="pt-v">睡眠只修「身体电量」；如果你焦虑、觉得做事没意义、手机反复打断，情绪/心智/精神三层仍在疯狂漏电。</span></li><li><span class="pt-k">原则二：长期不用也会下降（用进废退）</span><span class="pt-v">长期只刷短视频 → 深度专注力退化；遇不舒服就逃避 → 情绪耐受度越降越低。精力管理不是尽量少消耗，而是扩容。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：精准定位自己「睡够却累」的漏电层，以及为什么不能靠彻底躺平来养出高精力。</div>
+    </article>
+        
+    <article class="card" id="card-m4" data-id="m4" style="--c:#876A5C;--bg:#F5F1EE">
+      <div class="card-top">
+        <div class="card-badge">04</div>
+        <div class="card-head-text">
+          <h2>身体底座 + 顶级高手的「微恢复」秘密</h2>
+          <div class="card-meta">原视频时间码：03:30 – 05:04</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m4')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">睡眠不是做完事的奖励，而是生产系统的核心零件；高手赢在极高的恢复效率。</div>
+      <ul class="pt-list"><li><span class="pt-k">身体底座 5 要素</span><span class="pt-v">睡眠、饮食、运动、呼吸、恢复节律。少睡 2 小时换来第二天速度慢、易躁、出错多，总产出反而是亏的。</span></li><li><span class="pt-k">振荡节律 & 碎片微恢复</span><span class="pt-v">职业运动员（如谷爱凌：只要有 >10 分钟空隙就小睡回血）会在极短间隙调呼吸、松身体、清注意力，再重回高投入状态。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：打破“熬夜多干两小时”幻觉，把 10 分钟碎片变成高效回血站。</div>
+    </article>
+        
+    <article class="card" id="card-m5" data-id="m5" style="--c:#635674;--bg:#F3F1F6">
+      <div class="card-top">
+        <div class="card-badge">05</div>
+        <div class="card-head-text">
+          <h2>排雷必看：为什么刷 2 小时手机反而更累？</h2>
+          <div class="card-meta">原视频时间码：05:05 – 05:38</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m5')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">休息的质量远比时长重要——停止工作 ≠ 恢复，切换屏幕只是换种方式耗电。</div>
+      <ul class="pt-list"><li><span class="pt-k">为什么刷完短视频/社媒脑子更沉？</span><span class="pt-v">身体躺着没工作，但大脑仍在高密度接收信息、起伏情绪，心智系统根本没有下班。</span></li><li><span class="pt-k">高性价比「真恢复」动作</span><span class="pt-v">散步吹风、闭眼听柔和音乐、洗热水澡、轻度运动、和舒服的人聊天——共同点是切断外部信息轰炸、把注意力收回到自己身上。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：分清「真回血」与「假休息」，不再花两小时刷手机越休越虚。</div>
+    </article>
+        
+    <article class="card" id="card-m6" data-id="m6" style="--c:#8A6B3F;--bg:#F7F3EC">
+      <div class="card-top">
+        <div class="card-badge">06</div>
+        <div class="card-head-text">
+          <h2>专属护栏：易疲劳 / 高敏感体质的 3 条底线</h2>
+          <div class="card-meta">原视频时间码：一线定制</div>
+        </div>
+        <button class="btn-play-one" onclick="toggleModule('m6')">
+          <span class="ico">▶</span><span class="lbl">听这段</span>
+        </button>
+      </div>
+      <div class="one-liner">精力扩容靠的是稳定节奏，而不是靠狠逼自己一口气透支。</div>
+      <ul class="pt-list"><li><span class="pt-k">护栏 ①：适当压力＝只多迈 10%</span><span class="pt-v">训练体能选凉爽透气、中低强度、微汗即止；做事别一次堆满全天高难度任务，避免压力过载反噬恢复。</span></li><li><span class="pt-k">护栏 ②：把微恢复做成固定仪式</span><span class="pt-v">每专注 45–60 分钟，哪怕没做完也离开屏幕 5–10 分钟，喝水、远眺、慢呼气，把恢复当正经任务执行。</span></li><li><span class="pt-k">护栏 ③：累了先花 10 秒查是哪层漏电</span><span class="pt-v">发困发虚 → 补觉吃饭；脑乱情绪堵 → 立刻断掉短视频信息流，闭眼外放 10 分钟轻音乐或出门散步。</span></li></ul>
+      <div class="audio-note">🎧 核心听点：避开「猛冲透支」和「假休息」两大坑，用极低阻力节奏把日常精力稳稳养起来。</div>
+    </article>
+        
+  </section>
+</div>
+
+<div class="player-dock">
+  <div class="dock-inner">
+    <div class="dock-top">
+      <div class="dock-info">
+        <div class="dock-title" id="dockTitle">点击任意导图节点或「连续外放」开始听</div>
+        <div class="dock-time" id="dockTime">00:00 / 00:00 · 默认 1.5x · 自动连播</div>
+      </div>
+      <div class="dock-controls">
+        <button class="ctrl" onclick="stepTrack(-1)" title="上一块">⏮</button>
+        <button class="ctrl main" id="btnMainPlay" onclick="toggleMainPlay()">▶ 播放</button>
+        <button class="ctrl" onclick="stepTrack(1)" title="下一块">⏭</button>
+        <button class="ctrl" id="btnRate" onclick="cycleRate()">1.5x</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.5" oninput="seekAudio(this.value)" />
+    </div>
+  </div>
+</div>
+
+<audio id="player" playsinline webkit-playsinline preload="metadata"></audio>
+
+<script>
+const ORDER = ["m1","m2","m3","m4","m5","m6"];
+const TITLES = {"m1": "01 · 核心颠覆：四层精力联动模型", "m2": "02 · 人生不是马拉松：投入 ↔ 恢复冲刺模型", "m3": "03 · 两条铁律：为什么睡够 8 小时还是累？", "m4": "04 · 身体底座与微恢复：高手的振荡节律", "m5": "05 · 拆穿伪休息：停工不等于恢复", "m6": "06 · 防翻车护栏：高敏感 / 易透支实操版"};
+const AUDIO_URLS = {"m1":"./audio/energy/m1.mp3","m2":"./audio/energy/m2.mp3","m3":"./audio/energy/m3.mp3","m4":"./audio/energy/m4.mp3","m5":"./audio/energy/m5.mp3","m6":"./audio/energy/m6.mp3"};
+function getAudioUrl(id) { return AUDIO_URLS[id]; }
+
+const audio = document.getElementById("player");
+const dockTitle = document.getElementById("dockTitle");
+const dockTime = document.getElementById("dockTime");
+const btnMain = document.getElementById("btnMainPlay");
+const btnRate = document.getElementById("btnRate");
+const seekBar = document.getElementById("seekBar");
+
+const RATES = [1.5, 1.0, 0.8];
+let rateIdx = 0;
+let currentId = null;
+audio.defaultPlaybackRate = RATES[0];
+
+function fmt(sec) {
+  if (!isFinite(sec) || sec < 0) return "00:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function syncUI(playing, statusText = null) {
+  document.querySelectorAll(".card, .f-step").forEach(el => {
+    el.classList.toggle("active", el.dataset.id === currentId);
+  });
+  document.querySelectorAll(".f-step").forEach(step => {
+    const ico = step.querySelector(".f-play .ico");
+    if (ico) ico.textContent = (step.dataset.id === currentId && playing) ? "⏸" : "▶";
+  });
+  document.querySelectorAll(".card").forEach(card => {
+    const isHit = card.dataset.id === currentId && playing;
+    const ico = card.querySelector(".btn-play-one .ico");
+    const lbl = card.querySelector(".btn-play-one .lbl");
+    if (ico && lbl) {
+      ico.textContent = isHit ? "⏸" : "▶";
+      lbl.textContent = isHit ? "暂停" : "听这段";
+    }
+  });
+  btnMain.textContent = playing ? "⏸ 暂停" : "▶ 播放";
+  if (currentId) dockTitle.textContent = TITLES[currentId];
+  if (statusText) dockTime.textContent = statusText;
+}
+
+function playModule(id, scrollToFlow = false) {
+  const switching = (currentId !== id);
+  currentId = id;
+  if (switching || !audio.src) {
+    audio.src = getAudioUrl(id);
+    audio.load();
+  }
+  audio.playbackRate = RATES[rateIdx];
+  syncUI(false, "正在缓冲音频…");
+  const p = audio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      audio.playbackRate = RATES[rateIdx];
+      syncUI(true);
+    }).catch(err => {
+      syncUI(false, "点底部「▶ 播放」启动声音（" + (err.name || "需手势触发") + "）");
+    });
+  }
+  if (scrollToFlow) {
+    const el = document.getElementById("flow-" + id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function toggleModule(id) {
+  if (currentId === id && !audio.paused) {
+    audio.pause();
+  } else {
+    playModule(id, false);
+  }
+}
+
+function playAllFromStart() { playModule(ORDER[0], true); }
+
+function toggleMainPlay() {
+  if (!currentId) { playModule(ORDER[0], true); return; }
+  if (audio.paused) {
+    audio.playbackRate = RATES[rateIdx];
+    const p = audio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(err => syncUI(false, "播放受限：" + (err.message || err.name)));
+    }
+  } else {
+    audio.pause();
+  }
+}
+
+function stepTrack(delta) {
+  const idx = currentId ? ORDER.indexOf(currentId) : 0;
+  const next = (idx + delta + ORDER.length) % ORDER.length;
+  playModule(ORDER[next], true);
+}
+
+function cycleRate() {
+  rateIdx = (rateIdx + 1) % RATES.length;
+  const r = RATES[rateIdx];
+  audio.playbackRate = r;
+  btnRate.textContent = r + "x";
+}
+
+function seekAudio(pct) {
+  if (isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime = (pct / 100) * audio.duration;
+  }
+}
+
+audio.addEventListener("loadedmetadata", () => {
+  audio.playbackRate = RATES[rateIdx];
+  dockTime.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)} · ${RATES[rateIdx]}x · 自动连播`;
+});
+audio.addEventListener("playing", () => { audio.playbackRate = RATES[rateIdx]; syncUI(true); });
+audio.addEventListener("pause", () => { if (!audio.ended) syncUI(false); });
+audio.addEventListener("waiting", () => { dockTime.textContent = "音频加载中…"; });
+audio.addEventListener("error", () => { syncUI(false, "音频加载失败，请刷新页面或检查网络"); });
+audio.addEventListener("timeupdate", () => {
+  if (isFinite(audio.duration) && audio.duration > 0) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+    dockTime.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)} · ${RATES[rateIdx]}x · 自动连播`;
+  }
+});
+audio.addEventListener("ended", () => {
+  const idx = ORDER.indexOf(currentId);
+  if (idx >= 0 && idx < ORDER.length - 1) {
+    playModule(ORDER[idx + 1], true);
+  } else {
+    syncUI(false, "全篇 6 段已播放完毕");
+  }
+});
+</script>
+</body>
+</html>
