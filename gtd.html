@@ -441,8 +441,9 @@
     <h1>《无压工作的艺术》竖屏思维导图 + 视听精讲</h1>
     <div class="hero-sub">来源：B 站「嘟嘟嘟vinky · 12.24」（07:08） ｜ 单手上下滑阅读 · 真人外放连播</div>
     <div class="hero-actions">
-      <button class="hero-btn primary" onclick="playAllFromStart()">▶ 连续外放听全篇（4 分钟）</button>
-      <a class="hero-btn ghost" href="./GTD无压工作-全景思维导图.png" target="_blank" rel="noopener">🖼 横版原图（电脑/保存）</a>
+      <button class="hero-btn primary" onclick="playAllFromStart()">▶ 连续外放听全篇（1.5x 约 2.7 分钟）</button>
+      <a class="hero-btn ghost" href="./index.html?v=3">📚 返回知识库</a>
+      <a class="hero-btn ghost" href="./GTD无压工作-全景思维导图.png" target="_blank" rel="noopener">🖼 横版原图</a>
       <a class="hero-btn ghost" href="https://b23.tv/IK9BFSM" target="_blank" rel="noopener">📺 原视频</a>
     </div>
   </header>
@@ -716,7 +717,7 @@
         <button class="ctrl" onclick="stepTrack(-1)" title="上一块">⏮</button>
         <button class="ctrl main" id="btnMainPlay" onclick="toggleMainPlay()">▶ 播放</button>
         <button class="ctrl" onclick="stepTrack(1)" title="下一块">⏭</button>
-        <button class="ctrl" id="btnRate" onclick="cycleRate()">1.0x</button>
+        <button class="ctrl" id="btnRate" onclick="cycleRate()">1.5x</button>
       </div>
     </div>
     <div class="prog-row">
@@ -739,9 +740,10 @@ const btnMain = document.getElementById("btnMainPlay");
 const btnRate = document.getElementById("btnRate");
 const seekBar = document.getElementById("seekBar");
 
-const RATES = [1.0, 1.25, 1.5, 0.85];
+const RATES = [1.5, 1.0, 0.8];
 let rateIdx = 0;
 let currentId = null;
+audio.defaultPlaybackRate = RATES[0];
 
 function fmt(sec) {
   if (!isFinite(sec) || sec < 0) return "00:00";
@@ -775,9 +777,9 @@ function playModule(id, scrollToFlow = false) {
   if (currentId !== id) {
     currentId = id;
     audio.src = AUDIO_DATA[id];
-    audio.playbackRate = RATES[rateIdx];
   }
-  audio.play().catch(() => {});
+  audio.playbackRate = RATES[rateIdx];
+  audio.play().then(() => { audio.playbackRate = RATES[rateIdx]; }).catch(() => {});
   setActiveUI(id, true);
   if (scrollToFlow) {
     const el = document.getElementById("flow-" + id);
@@ -830,6 +832,10 @@ function seekAudio(pct) {
     audio.currentTime = (pct / 100) * audio.duration;
   }
 }
+
+audio.addEventListener("loadedmetadata", () => {
+  audio.playbackRate = RATES[rateIdx];
+});
 
 audio.addEventListener("timeupdate", () => {
   if (isFinite(audio.duration) && audio.duration > 0) {
